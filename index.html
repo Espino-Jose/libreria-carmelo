@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería El Carmelo | Clásicos y Novedades</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://unsplash.com'); background-size: cover; color: white; padding: 80px 0; }
+        .card-img-top { height: 220px; object-fit: cover; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">📚 Librería El Carmelo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#novedades">Novedades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo Peruano</a></li>
+                </ul>
+                <div id="userSection" class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Iniciar Sesión</button>
+                    <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal">Crear Cuenta</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Principal -->
+    <header class="hero text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Historias que perduran en el tiempo</h1>
+            <p class="lead">Explora lo mejor de la literatura peruana y universal.</p>
+            <a href="#catalogo" class="btn btn-warning btn-lg mt-2">Ver Libros</a>
+        </div>
+    </header>
+
+    <!-- Sección Novedades -->
+    <section id="novedades" class="container my-5">
+        <div class="alert alert-warning d-flex justify-content-between align-items-center shadow-sm">
+            <div>
+                <h5 class="mb-1 fw-bold">🔥 Novedad del Mes: Edición Conmemorativa</h5>
+                <p class="mb-0">Llévate <em>"El Caballero Carmelo"</em> de Abraham Valdelomar con ilustraciones exclusivas.</p>
+            </div>
+            <button class="btn btn-dark" onclick="agregarCarrito('El Caballero Carmelo (Ed. Especial)')">Reservar</button>
+        </div>
+    </section>
+
+    <!-- Catálogo de Libros -->
+    <section id="catalogo" class="container my-5">
+        <h2 class="mb-4 fw-bold border-bottom pb-2">Catálogo Destacado</h2>
+        <div class="row g-4">
+            <!-- Libro 1 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://unsplash.com" class="card-img-top" alt="Libro">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Clásico Peruano</span>
+                        <h5 class="card-title">El Caballero Carmelo</h5>
+                        <p class="card-text text-muted">Abraham Valdelomar</p>
+                        <p class="card-text small">El entrañable relato criollo ambientado en Pisco sobre el valiente gallo de pelea.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-primary">S/ 35.00</span>
+                        <button class="btn btn-sm btn-primary" onclick="agregarCarrito('El Caballero Carmelo')">Añadir</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Libro 2 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://unsplash.com" class="card-img-top" alt="Libro">
+                    <div class="card-body">
+                        <span class="badge bg-info text-dark mb-2">Novedad</span>
+                        <h5 class="card-title">Tradiciones Peruanas</h5>
+                        <p class="card-text text-muted">Ricardo Palma</p>
+                        <p class="card-text small">Relatos cortos llenos de historia, humor y costumbres de la época virreinal.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-primary">S/ 45.00</span>
+                        <button class="btn btn-sm btn-primary" onclick="agregarCarrito('Tradiciones Peruanas')">Añadir</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Libro 3 -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://unsplash.com" class="card-img-top" alt="Libro">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">Novela</span>
+                        <h5 class="card-title">Los Ríos Profundos</h5>
+                        <p class="card-text text-muted">José María Arguedas</p>
+                        <p class="card-text small">Una obra maestra sobre la identidad y la cultura andina del Perú.</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-primary">S/ 42.00</span>
+                        <button class="btn btn-sm btn-primary" onclick="agregarCarrito('Los Ríos Profundos')">Añadir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Iniciar Sesión -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Iniciar Sesión</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="iniciarSesion(event)">
+                        <div class="mb-3"><label>Correo</label><input type="email" id="loginEmail" class="form-control" required></div>
+                        <div class="mb-3"><label>Contraseña</label><input type="password" class="form-control" required></div>
+                        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Cuenta -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Crear Cuenta</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form onsubmit="crearCuenta(event)">
+                        <div class="mb-3"><label>Nombre Completo</label><input type="text" id="regName" class="form-control" required></div>
+                        <div class="mb-3"><label>Correo</label><input type="email" id="regEmail" class="form-control" required></div>
+                        <div class="mb-3"><label>Contraseña</label><input type="password" class="form-control" required></div>
+                        <button type="submit" class="btn btn-warning w-100">Registrarme</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">Proyecto Web desplegado en Microsoft Azure - Librería El Carmelo</p>
+    </footer>
+
+    <script src="https://jsdelivr.net"></script>
+    <script>
+        function crearCuenta(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('regName').value;
+            localStorage.setItem('usuarioActivo', nombre);
+            actualizarUI(nombre);
+            bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+            alert('¡Cuenta creada con éxito! Bienvenido, ' + nombre);
+        }
+
+        function iniciarSesion(e) {
+            e.preventDefault();
+            const correo = document.getElementById('loginEmail').value.split('@')[0];
+            localStorage.setItem('usuarioActivo', correo);
+            actualizarUI(correo);
+            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+        }
+
+        function actualizarUI(nombre) {
+            document.getElementById('userSection').innerHTML = `
+                <span class="text-white me-2">Hola, <strong>${nombre}</strong></span>
+                <button class="btn btn-danger btn-sm" onclick="cerrarSesion()">Salir</button>
+            `;
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem('usuarioActivo');
+            location.reload();
+        }
+
+        function agregarCarrito(libro) {
+            alert('Has añadido "' + libro + '" a tu lista de lectura.');
+        }
+
+        window.onload = () => {
+            const user = localStorage.getItem('usuarioActivo');
+            if(user) actualizarUI(user);
+        };
+    </script>
+</body>
+</html>
